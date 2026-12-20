@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://midammer116.github.io/crm-hakemisto/sitemap.xml

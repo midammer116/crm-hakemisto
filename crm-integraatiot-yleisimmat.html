@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yleisimmät CRM-integraatiot: sähköposti, laskutus ja puhelin | CRM-hakemisto</title>
+<meta name="description" content="CRM ilman kytkentää sähköpostiin ja laskutukseen jää irralliseksi kirjanpidoksi.">
+<link rel="canonical" href="https://midammer116.github.io/crm-hakemisto/crm-integraatiot-yleisimmat.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Yleisimmät CRM-integraatiot: sähköposti, laskutus ja puhelin | CRM-hakemisto", "description": "CRM ilman kytkentää sähköpostiin ja laskutukseen jää irralliseksi kirjanpidoksi.", "url": "https://midammer116.github.io/crm-hakemisto/crm-integraatiot-yleisimmat.html", "inLanguage": "fi"}</script>
+<link rel="stylesheet" href="/crm-hakemisto/ui/css/site.css">
+</head>
+<body class="layout-index">
+<header class="head"><div class="head-in"><a class="brand" href="/crm-hakemisto/">CRM-hakemisto</a><span class="tag">CRM-järjestelmä, Excel ja asiakkuudenhallinta</span></div></header><section class="intro"><h1>Yleisimmät CRM-integraatiot: sähköposti, laskutus ja puhelin</h1><p class="lede">CRM ilman kytkentää sähköpostiin ja laskutukseen jää irralliseksi kirjanpidoksi.</p><div class="finder"><input id="q" type="search" placeholder="Hae hakemistosta…" aria-label="Hae hakemistosta"></div></section><main class="read"><h2>Sähköposti ja kalenteri</h2>
+
+<p>Sähköpostikytkentä on yleisin CRM-integraatio ja samalla se, jonka puuttumisen käyttäjät huomaavat ensimmäisenä. Kun kytkentä on tehty, asiakkaalle lähetetyt ja asiakkaalta saapuneet viestit tallentuvat automaattisesti oikean yrityksen ja henkilön kortille. Integraatio lukee tyypillisesti viestin otsikon, lähettäjän, vastaanottajat, aikaleiman, leipätekstin, liitteet ja keskusteluketjun tunnisteen. Näiden tietojen perusteella järjestelmä yhdistää viestin kontaktiin joko sähköpostiosoitteen tai aiemman ketjun perusteella. Jos yhdistäminen epäonnistuu, viesti jää "tuntemattomaksi" ja odottaa käsittelyä — tämä on hyvä tarkistaa ensimmäisten käyttöviikkojen aikana.</p>
+
+<p>Teknisesti kytkentä tehdään nykyään harvoin pelkällä IMAP/SMTP-protokollalla. Microsoft 365 -ympäristössä käytetään Microsoft Graph -rajapintaa ja Google Workspacessa Gmail API:a, ja molemmissa valtuutus hoidetaan OAuth 2.0:lla. Käytännössä käyttäjä hyväksyy kerran CRM:n pääsyn omaan postilaatikkoonsa, eikä salasanaa tallenneta CRM:ään lainkaan. Vanhempi IMAP-kytkentä vaatii usein erillisen sovellussalasanan ja katkeaa herkemmin esimerkiksi silloin, kun organisaatio ottaa käyttöön monivaiheisen tunnistautumisen tai vaihtaa salasanakäytäntöä. Jos toimittaja tarjoaa vain IMAP-vaihtoehtoa, kannattaa selvittää, miten katkennut yhteys havaitaan ja miten se korjataan. Laajemmat oppaat löytyvät <a href="https://crm-jarjestelma.pages.dev/">tästä hakemistosta</a>.</p></main><footer class="base">CRM-hakemisto. Jokainen merkintä on lyhyt ja tarkistettava.</footer><script>var q=document.getElementById("q");q&&q.addEventListener("input",function(){var v=q.value.toLowerCase();document.querySelectorAll(".deck .entry").forEach(function(e){e.style.display=e.textContent.toLowerCase().indexOf(v)>-1?"":"none"})});</script>
+</body>
+</html>

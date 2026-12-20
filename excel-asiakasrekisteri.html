@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel asiakasrekisterinä: rajat ja riskit | CRM-hakemisto</title>
+<meta name="description" content="Asiakasrekisteri Excelissä toimii alkuun, mutta rivejä kertyy ja tieto hajaantuu.">
+<link rel="canonical" href="https://midammer116.github.io/crm-hakemisto/excel-asiakasrekisteri.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Excel asiakasrekisterinä: rajat ja riskit | CRM-hakemisto", "description": "Asiakasrekisteri Excelissä toimii alkuun, mutta rivejä kertyy ja tieto hajaantuu.", "url": "https://midammer116.github.io/crm-hakemisto/excel-asiakasrekisteri.html", "inLanguage": "fi"}</script>
+<link rel="stylesheet" href="/crm-hakemisto/ui/css/site.css">
+</head>
+<body class="layout-index">
+<header class="head"><div class="head-in"><a class="brand" href="/crm-hakemisto/">CRM-hakemisto</a><span class="tag">CRM-järjestelmä, Excel ja asiakkuudenhallinta</span></div></header><section class="intro"><h1>Excel asiakasrekisterinä: rajat ja riskit</h1><p class="lede">Asiakasrekisteri Excelissä toimii alkuun, mutta rivejä kertyy ja tieto hajaantuu.</p><div class="finder"><input id="q" type="search" placeholder="Hae hakemistosta…" aria-label="Hae hakemistosta"></div></section><main class="read"><h2>Rivit ja versiot</h2>
+
+<p>Excelin tekninen yläraja on 1 048 576 riviä ja 16 384 saraketta. Käytännön raja tulee vastaan paljon aikaisemmin. Kun työkirjassa on 15–20 kaavaketta per rivi – hakufunktioita, ehdollista muotoilua, pivot-välilehtiin viittaavia summia – 20 000–50 000 rivin tiedosto alkaa hidastua tuntuvasti tavallisella toimistokannettavalla. Jokainen uusi rivi kasvattaa laskenta-aikaa, ja koko tiedoston uudelleenlaskenta voi kestää kymmeniä sekunteja. Käytännössä moni päätyy korvaamaan kaavat arvoilla, jolloin rekisteri menettää juuri sen ominaisuuden, jonka vuoksi se pidettiin Excelissä: laskennan.</p>
+
+<p>Versiohallinta on Excel-pohjaisen asiakasrekisterin suurin yksittäinen riski, koska tiedosto on samanaikaisesti tietokanta ja dokumentti. Tyypillinen oire on tiedostonimien sarja: <em>asiakkaat.xlsx</em>, <em>asiakkaat_2024.xlsx</em>, <em>asiakkaat_LOPULLINEN_korjattu_Mikon_versio.xlsx</em>. Kun rekisteriä jaetaan liitteenä, jokainen vastaanottaja saa oman kopionsa, ja kopiot erkanevat toisistaan ensimmäisestä muokkauksesta lähtien. Kahden viikon kuluttua kenelläkään ei ole varmaa tietoa siitä, mikä kopio sisältää viimeisimmät puhelinnumerot ja mikä on poistetut asiakkaat.</p>
+
+<p>Excel tallentaa tiedostotasolla vain viimeisimmän muokkaajan ja muokkausajan. Se ei kerro, kuka muutti rivin 412 puhelinnumeron, kuka laski hinnan 4 500 eurosta 3 900 euroon tai kuka poisti 30 kontaktia siivouksen yhteydessä. Yksittäisen solun tasolla muutoshistoriaa ei ole lainkaan, ellei tiedostoa säilytetä OneDrivessa tai SharePointissa ja selata versiohistoriaa. Sekin on rajallinen: versiohistoria säilyttää tyypillisesti enintään 500 versiota ja palauttaa aina kokonaisen tiedoston tilan, ei yksittäistä kenttää. Jos yksi henkilö on korjannut 200 rivin osoitetiedot ja toinen poistanut 50 riviä saman jakson aikana, palautus vie mukanaan myös ne muutokset, joita et halunnut perua. Excelin vanha Muutosten seuranta -toiminto on poistumassa käytöstä, eikä se korvaa lokitusta.</p>
+
+<p>Konkreettiset rajat tiivistettynä:</p>
+<ul>
+<li>Rivit: 1 048 576 tekninen maksimi, mutta sujuva käyttö loppuu yleensä 20 000–50 000 rivin välillä kaavojen määrästä riippuen.</li>
+<li>Muokkaajat: yksi kerrallaan ilman yhteismuokkausta; offline-kopioiden yhdistäminen kadottaa rivejä.</li>
+<li>Muutoshistoria: viimeisin muokkaaja ja aika, ei kenttätasoista lokia.</li>
+<li>Versioiden määrä: rajaton määrä tiedostokopioita, rajallinen määrä palautettavia versioita pilvessä.</li>
+</ul>
+
+<h2>Tietoturva</h2>
+
+<p>Excel-tiedostossa ei ole rivitason eikä saraketason käyttöoikeuksia. Kun jaat tiedoston, jaat kaiken: kaikki välilehdet ja kaikki sarakkeet, myös ne, joita ei ole tarkoitettu myyjille, alihankkijoille tai kesätyöntekijälle. Asiakasrekisterissä on tyypillisesti henkilötietoja, yhteystietoja, ostohistoriaa ja joskus muistiinpanoja, jotka on tarkoitettu vain esihenkilölle. Ainoa keino rajata näkyvyyttä on tehdä erillisiä tiedostoja – ja erilliset tiedostot ovat juuri se mekanismi, joka hajottaa rekisterin versioiksi.</p>
+
+<p>Salasanat antavat väärän turvallisuuden tunteen. Työkirjan suojaussalasana estää rakenteen muokkaamisen, mutta ei tiedoston avaamista eikä sisällön lukemista: kuka tahansa voi avata tiedoston ja kopioida solut toiseen työkirjaan. Avaussalasana salaiseksi asetettu tiedosto on vahvempi, mutta salasana on yhteinen ja leviää sähköpostissa ja pikaviesteissä. Vanhemmalla .xls-muodolla toteutettu salaus on murrettavissa valmiilla työkaluilla; .xlsx-muodon AES-salaus on teknisesti vahva, mutta se suojaa vain sitä yhtä tiedostoa – ei sen kopioita, joita liitteenä lähetetyistä viesteistä on jo syntynyt.</p>
+
+<p>Sähköpostiliite on huonoin mahdollinen jakelukanava henkilötiedoille. Lähetettyä liitettä ei voi peruuttaa, se jää vastaanottajan latauksiin, puhelimeen ja varmuuskopioihin, eikä lähettäjä saa koskaan tietää, kuinka moneen kopioon se on ehtinyt. Jaettu linkki -toiminnon oletusasetus "kaikki, joilla on linkki" tarkoittaa käytännössä, että linkin edelleen lähettäminen avaa rekisterin ulkopuoliselle. Jos tiedosto katoaa tai vuotaa, tapahtumaa ei voi jäljittää, koska Excel ei kirjaa kuka tiedoston avasi, milloin ja mistä verkosta.</p>
+
+<p>Henkilötietojen käsittelyyn liittyy myös lakisääteisiä velvoitteita, jotka Excel tekee hankaliksi. Rekisteröidyn tarkastuspyyntöön on vastattava kuukauden kuluessa, ja pyyntö voi koskea kaikkea, mitä yrityksellä on kyseisestä henkilöstä. Excelissä se tarkoittaa manuaalista etsintää useasta tiedostosta, välilehdestä ja sähköpostikansiosta – ja silti jää epävarmuus siitä, löytyikö kaikki. Tietoturvaloukkauksesta voi seurata seuraamusmaksu, joka on enimmillään 20 miljoonaa euroa tai 4 prosenttia yrityksen koko maailmanlaajuisesta liikevaihdosta, kumpi on suurempi. Pienyritykselle olennaisempi riski on yleensä mainehaitta ja asiakassuhteen menetys, mutta velvoite on sama.</p>
+
+<h2>Kun raja tulee vastaan</h2>
+
+<p>Siirtymisen tarve ei yleensä ilmesty yhtenä päivänä, vaan sarjana pieniä merkkejä. Seuraavat ovat konkreettisia kynnysmerkkejä, joiden jälkeen Excelin rajoitukset alkavat maksaa enemmän kuin järjestelmän hinta:</p>
+<ul>
+<li>Tiedoston avaaminen kestää yli 30 sekuntia tai kaavat on korvattu arvoilla suorituskyvyn vuoksi.</li>
+<li>Kiertää kysymys "mikä versio on viimeisin" vähintään kerran viikossa.</li>
+<li>Rekisteristä on olemassa enemmän kuin kaksi rinnakkaista kopiota tai yli kolme nimeämiskäytäntöä.</li>
+<li>Myyntiputken vaiheet kirjataan värikoodeilla, koska vaiheille ei ole omaa saraketta.</li>
+<li>Joku tarvitsee pääsyn vain osaan tiedoista, tai joltain pitää estää pääsy kokonaan.</li>
+<li>Muistutukset, sähköpostien kirjaus ja raportointi hoidetaan käsin kopioimalla tietoja tiedostosta toiseen.</li>
+<li>Asiakasmäärä ylittää 5 000–10 000 riviä ja duplikaatteja löytyy säännöllisesti.</li>
+</ul>
+
+<p>Kustannus on laskettavissa. Jos kolme henkilöä käyttää puolitoista tuntia viikossa versioiden, ristiriitojen ja puuttuvien tietojen selvittämiseen, se on 4,5 tuntia viikossa eli noin 230 tuntia vuodessa – noin viisi ja puoli työviikkoa. Kun tähän lisätään duplikaattien siivous ja manuaalinen raportointi, puhutaan tyypillisesti 300–400 tunnista vuodessa. Kevyen CRM-järjestelmän lisenssi kolmelle käyttäjälle maksaa tyypillisesti 30–90 euroa käyttäjää kohden kuukaudessa, eli 1 000–3 000 euroa vuodessa. Laskelma ei ratkaise valintaa, mutta se osoittaa, ettei kyse ole vain mukavuudesta.</p>
+
+<p>Ennen siirtoa data on siivottava, muuten vanhat ongelmat kopioituvat uuteen järjestelmään sellaisenaan. Käytännön järjestys: poista duplikaatit ja yhdistä saman yrityksen rivit, päätä mitkä kentät ovat pakollisia (nimi, sähköposti, puhelin, omistaja), erota toisistaan yritys, yhteyshenkilö ja myyntimahdollisuus omiksi kokonaisuuksikseen ja arkistoi passiiviset asiakkaat erilliseen tiedostoon. Vasta sitten vie tiedot CSV-muodossa – suomalaisessa Excelissä erottimena on puolipiste ja desimaalierottimena pilkku, mikä aiheuttaa yleisimmin virheitä tuonnissa. Tarkista tuonnin jälkeen rivimäärät ja pistokoe: jos lähtötiedostossa oli 8 412 riviä ja duplikaattien poiston jälkeen 7 190, tuodun aineiston pitää täsmätä tähän lukuun.</p>
+
+<p>Excel ei ole väärä työkalu – se on erinomainen laskentaan ja kertaluontoiseen analyysiin. Raja tulee vastaan silloin, kun samaa tietoa pitää hallita usean henkilön samanaikaisesti, kun käyttöoikeudet pitää rajata rooleittain ja kun jokaisesta muutoksesta pitää jäädä jälki. Siihen asti Excel toimii, kunhan rekisterille on nimetty omistaja, tiedostolle sovittu yksi sijainti ja versioille selkeä käytäntö.</p></main><footer class="base">CRM-hakemisto. Jokainen merkintä on lyhyt ja tarkistettava.</footer><script>var q=document.getElementById("q");q&&q.addEventListener("input",function(){var v=q.value.toLowerCase();document.querySelectorAll(".deck .entry").forEach(function(e){e.style.display=e.textContent.toLowerCase().indexOf(v)>-1?"":"none"})});</script>
+</body>
+</html>

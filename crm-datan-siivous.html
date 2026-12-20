@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asiakasdatan siivous ja duplikaatit | CRM-hakemisto</title>
+<meta name="description" content="Ennen migraatiota tai uutta CRM:ää data pitää siivota. Duplikaatit vääristävät kaikki luvut.">
+<link rel="canonical" href="https://midammer116.github.io/crm-hakemisto/crm-datan-siivous.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Asiakasdatan siivous ja duplikaatit | CRM-hakemisto", "description": "Ennen migraatiota tai uutta CRM:ää data pitää siivota. Duplikaatit vääristävät kaikki luvut.", "url": "https://midammer116.github.io/crm-hakemisto/crm-datan-siivous.html", "inLanguage": "fi"}</script>
+<link rel="stylesheet" href="/crm-hakemisto/ui/css/site.css">
+</head>
+<body class="layout-index">
+<header class="head"><div class="head-in"><a class="brand" href="/crm-hakemisto/">CRM-hakemisto</a><span class="tag">CRM-järjestelmä, Excel ja asiakkuudenhallinta</span></div></header><section class="intro"><h1>Asiakasdatan siivous ja duplikaatit</h1><p class="lede">Ennen migraatiota tai uutta CRM:ää data pitää siivota. Duplikaatit vääristävät kaikki luvut.</p><div class="finder"><input id="q" type="search" placeholder="Hae hakemistosta…" aria-label="Hae hakemistosta"></div></section><main class="read"><p>Asiakasrekisteri likaantuu huomaamatta. Sama yritys tulee verkkolomakkeesta, sähköpostista ja messukortista kolmena eri rivinä, ja myyjä kirjaa puhelun asiakkaalle, joka on jo rekisterissä eri nimellä. Tässä tekstissä käydään läpi kolme vaihetta — tunnistus, yhdistäminen ja jälkitarkistus — sekä tarkistuslistat, joilla työn voi tehdä hallitusti eikä arvaillen.</p>
+
+<h2>Duplikaattien tunnistus</h2>
+
+<p>Duplikaatti syntyy yleensä kanavien erosta, ei huolimattomuudesta. Verkkokaupan lomake tuottaa rivin "Keskinen Oy / Matti Keskinen / matti@keskinen.fi", messutuonti rivin "Keskinen Oy / M. Keskinen / myynti@keskinen.fi" ja myyjän oma taulukko rivin "Keskinen Oy / Keskinen Matti / 040 123 4567". Kolme riviä, yksi asiakas, kolme eri omistajaa. Tunnistus kannattaa tehdä kolmella erillisellä haulla — nimi, sähköposti ja y-tunnus — koska jokainen niistä löytää eri parit.</p>
+
+<p><strong>Nimi</strong> on helppo hakea ja siksi yliarvostettu. Normalisointi auttaa: trimmaa välilyönnit, pudota kirjainkoko, poista pisteet ja pilkut, poista yritysmuoto (Oy, Oyj, Ky, Ay, Ab) ja käsittele skandit johdonmukaisesti. Sekään ei riitä. "Virtanen Oy" voi löytyä usealta paikkakunnalta, ja henkilönimissä homonyymit ovat tavallisia: kaksi eri Matti Virtasta samassa asiakasrekisterissä ei ole harvinaisuus vaan sääntö. Nimi on hyvä ehdokaslistan tuottamiseen ja huono automaattiseen yhdistämiseen.</p>
+
+<p><strong>Sähköposti</strong> on vahvin yksittäinen tunniste, kun kyse on henkilöstä. Normalisoi se pieniksi kirjaimiksi ja trimmaa. Silti: info@, myynti@ ja toimisto@ ovat jaettuja osoitteita, joita voi käyttää useampi henkilö ja jotka eivät yksilöi ketään. Työntekijän osoite vaihtuu nimen vaihtuessa. Plus-osoitteet (matti+tarjous@yritys.fi) ovat sama henkilö, ja gmail-osoitteissa pisteillä ei ole merkitystä. Sähköposti yksin riittää harvoin, jos rekisterissä on sekä yritys- että henkilötason rivejä — sama osoite voi esiintyä yrityksen yhteyshenkilönä ja yrityksen omana rivinä.</p>
+
+<p><strong>Y-tunnus</strong> on vahvin yritystunniste. Se on seitsemän numeroa ja tarkistusmerkki muodossa 1234567-8. Tarkistusmerkki lasketaan painokertoimilla 7, 9, 10, 5, 8, 4, 2 ja jakojäännöksellä 11:stä, joten väärä tarkistusmerkki paljastaa näppäilyvirheen ennen kuin mitään yhdistetään. Y-tunnus puuttuu kuitenkin usein, eikä yksityishenkilöillä ole sitä lainkaan. Muista myös kaksi sudenkuoppaa: sama konserni eri y-tunnuksella on eri asiakas, ja sama y-tunnus eri käyntiosoitteella on lähes varmasti sama asiakas.</p>
+
+<p>Tarkistuslista tunnistukseen:</p>
+<ul>
+<li>Aja kolme erillistä hakua: normalisoitu nimi, normalisoitu sähköposti, y-tunnus.</li>
+<li>Pisteytä ehdokasparit: y-tunnus täsmää = vahva, sähköposti täsmää = vahva, nimi + puhelin = keskitaso, pelkkä nimi = heikko.</li>
+<li>Käy heikot parit silmällä läpi — älä automatisoi niitä.</li>
+<li>Tarkista yritysmuoto, aputoiminimet ja vanhat nimet.</li>
+<li>Erottele tapaus "sama henkilö, eri yritys" (työpaikan vaihto) tapauksesta "sama asiakas" — edellistä ei yhdistetä, se linkitetään.</li>
+<li>Kirjaa jokaisesta parista päätös: yhdistä, älä yhdistä tai odottaa lisätietoa.</li>
+</ul>
+
+<h2>Yhdistäminen</h2>
+
+<p>Yhdistämisessä ratkaistaan kenttä kerrallaan, mikä arvo jää voimaan. Yleisin virhe on yksi sääntö kaikille kentille — "uusi voittaa" tai "vanha voittaa". Kumpikaan ei toimi: uusi rivi tuo usein tuoreen puhelinnumeron mutta vanhentuneen nimen, ja vanha rivi sisältää vahvistetun laskutusosoitteen mutta kuolleen sähköpostin.</p>
+
+<p>Toimiva järjestys on lähdehierarkia. Ylimmäksi käsin vahvistettu tieto (asiakaspalvelu on tarkistanut sen puhelimessa), sitten asiakkaan itse lomakkeella antama tieto, sitten allekirjoituksesta tai verkkosivulta poimittu, sitten messu- ja kampanjatuonti, ja alimmaksi automaattinen rikastus. Saman lähteen sisällä uusin päivämäärä voittaa. Poikkeus: y-tunnus ja virallinen nimi — niissä voittaa se arvo, joka läpäisee tarkistuksen tai vastaa kaupparekisteriä, riippumatta siitä kummalla rivillä se on.</p>
+
+<p>Käytännön esimerkki: rivillä A on puhelin 040 123 4567 (vahvistettu 2023), rivillä B vaihde 09 1234 567 (lomakkeelta 2025). Kumpikaan ei ole väärä — toinen on suora numero, toinen vaihde. Siksi kenttiä ei kannata pakottaa yhdeksi: säilytä molemmat, merkitse ensisijaiseksi se, johon asiakas vastasi viimeksi. Sama koskee sähköpostia ja laskutusosoitetta.</p>
+
+<p>Aktiviteetit, tarjoukset, tilaushistoria, muistiinpanot ja liitteet siirretään aina master-riville. Jos historiaa ei saa siirrettyä, älä yhdistä — merkitse rivi "duplikaatti, ei yhdistetty" ja säilytä se. Yhdistämisen pitää olla peruttavissa vähintään 30 päivää, ja jokaisesta yhdistämisestä pitää jäädä loki, josta näkee kumpi rivi sulautui kumpaankin ja millä perusteella. Väärä yhdistäminen on kalliimpi virhe kuin duplikaatti: duplikaatti näkyy listalla ja korjataan myöhemmin, väärin yhdistetty asiakas katoaa hiljaa.</p>
+
+<p>Tarkistuslista yhdistämiseen:</p>
+<ul>
+<li>Varmista ensin, että kyse on samasta asiakkaasta: y-tunnus tai sähköposti + nimi täsmäävät.</li>
+<li>Valitse master-rivi: se, jolla on eniten historiaa ja aktiivinen omistaja.</li>
+<li>Kirjoita kenttäkohtainen sääntö etukäteen: vahvistettu > lomake > tuonti; saman lähteen sisällä uusin.</li>
+<li>Siirrä aktiviteetit, tarjoukset, laskut, muistiinpanot ja liitteet ennen kuin mitään poistetaan.</li>
+<li>Säilytä molempien alkuperäiset ID:t ja luontipäivämäärät master-rivin historiassa.</li>
+<li>Merkitse häviävä rivi poistetuksi — älä poista fyysisesti ensimmäisten 30 päivän aikana.</li>
+<li>Testaa säännöt 20 parin otoksella ennen koko aineistoa.</li>
+<li>Sovi, kuka saa yhdistää ja kuka saa perua yhdistämisen.</li>
+</ul>
+
+<h2>Jälkitarkistus</h2>
+
+<p>Yhdistämisen jälkeen luvut täsmäytetään. Kolme lukua riittää alkuun: tietueiden määrä, duplikaattiparien määrä ja kenttien täyttöaste. Ilman näitä yhdistäminen on uskon asia, ja seuraavalla kierroksella sama työ tehdään uudelleen.</p>
+
+<p>Esimerkki toteutuneesta siivouksesta: rekisterissä 4 820 riviä, joista yhdistettiin 715 paria, jäljelle 4 105 riviä. Aktiviteetteja ennen 18 400 ja jälkeen 18 400 — jos luku putoaa, siirto epäonnistui jossain. Sähköpostien bounce-aste laski 6,2 prosentista 2,1 prosenttiin, kun jaetut info@-osoitteet ja vanhentuneet osoitteet siivottiin erikseen. Puhelinnumeron täyttöaste nousi 61 prosentista 78 prosenttiin ja y-tunnuksen 34 prosentista 52 prosenttiin, koska yhdistäminen toi puuttuvan kentän toiselta riviltä.</p>
+
+<p>Orpojen tarkistus on pakollinen. Hae tietueet, joilla ei ole omistajaa, ja tietueet, joilla ei ole yhtään aktiviteettia 12 kuukauteen — ne ovat yleensä juuri niitä rivejä, jotka yhdistäminen jätti jälkeen. Hae samat y-tunnukset ja sähköpostit uudelleen: tuloksen pitää olla nolla, paitsi jaettujen osoitteiden osalta. Tarkista myös, ettei kukaan asiakas ole kahden myyjän omistuksessa — se on merkki siitä, että yhdistäminen tehtiin vain toiseen suuntaan.</p>
+
+<p>Ennaltaehkäisy on halvempaa kuin siivous. Pakollinen y-tunnus B2B-lomakkeessa, duplikaattitarkistus ennen tallennusta sähköpostin ja nimen perusteella, kuukausittain ajettava tarkistusajo ja kirjattu sääntö siitä, mikä tieto voittaa. Ilman näitä sama 715 parin urakka on edessä 6–12 kuukauden päästä — yleensä hieman suurempana.</p>
+
+<p>Tarkistuslista jälkitarkistukseen:</p>
+<ul>
+<li>Kirjaa tietueiden määrä ennen ja jälkeen sekä yhdistettyjen parien määrä.</li>
+<li>Vertaa aktiviteettien, tarjousten ja laskujen summaa — sen pitää täsmätä.</li>
+<li>Hae tietueet, joilla ei ole omistajaa.</li>
+<li>Hae tietueet, joilla ei ole aktiviteettia 12 kuukauteen.</li>
+<li>Aja y-tunnushaku uudelleen: odotettu tulos 0 osumaa.</li>
+<li>Aja sähköpostihaku uudelleen: odotettu tulos 0 osumaa jaettuja osoitteita lukuun ottamatta.</li>
+<li>Testaa sähköpostilista bounce-ajolla ja vertaa aiempaan prosenttiin.</li>
+<li>Merkitse kalenteriin seuraava tarkistuspäivä ja kuka sen ajaa.</li>
+</ul></main><footer class="base">CRM-hakemisto. Jokainen merkintä on lyhyt ja tarkistettava.</footer><script>var q=document.getElementById("q");q&&q.addEventListener("input",function(){var v=q.value.toLowerCase();document.querySelectorAll(".deck .entry").forEach(function(e){e.style.display=e.textContent.toLowerCase().indexOf(v)>-1?"":"none"})});</script>
+</body>
+</html>
